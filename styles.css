@@ -1,0 +1,57 @@
+:root {
+  color-scheme: light dark;
+  --page: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --muted: #52514e;
+  --line: rgba(11,11,11,.12); --accent: #2a78d6; --track: rgba(11,11,11,.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root { --page: #0d0d0d; --surface: #1a1a19; --ink: #fff; --muted: #c3c2b7;
+    --line: rgba(255,255,255,.14); --accent: #3987e5; --track: rgba(255,255,255,.08); }
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+html { background: var(--page); }
+body { font: 16px/1.3 -apple-system, system-ui, sans-serif; color: var(--ink); max-width: 480px; margin: 0 auto;
+  padding: calc(env(safe-area-inset-top) + 8px) 12px calc(env(safe-area-inset-bottom) + 68px); -webkit-tap-highlight-color: transparent; }
+button { font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; min-height: 44px; touch-action: manipulation; cursor: pointer; }
+button:active:not(:disabled) { background: var(--track); }
+button:disabled { opacity: .4; cursor: default; }
+h2 { font-size: 13px; font-weight: 600; color: var(--muted); margin: 10px 0 6px; }
+.muted { color: var(--muted); font-size: 13px; }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.tiles div { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 6px 8px; min-width: 0; }
+.tiles span { display: block; font-size: 12px; color: var(--muted); }
+.tiles b { font-size: 14px; white-space: nowrap; }
+.warning { margin-top: 8px; padding: 8px 10px; border: 2px solid #d03b3b; border-radius: 12px; font-size: 13px; }
+.amount { text-align: center; padding: 8px 0 6px; }
+.amount output { display: block; font-size: 40px; font-weight: 700; }
+.date { font-size: 13px; color: var(--muted); }
+.date input { font: inherit; color: var(--ink); background: transparent; border: 0; }
+.keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.keypad button { font-size: 22px; }
+.categories { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.categories button { font-size: 12px; min-height: 48px; }
+.categories span { display: block; font-size: 18px; }
+.categories button[aria-pressed="true"] { border: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 16%, var(--surface)); font-weight: 600; }
+.payments { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.payments button { font-size: 14px; font-weight: 600; min-height: 48px; }
+.payments button:not(:disabled) { background: var(--accent); border-color: var(--accent); color: #fff; }
+.month-nav { display: flex; align-items: center; justify-content: space-between; margin: 10px 0; }
+.month-nav h1 { font-size: 18px; }
+.month-nav button { width: 44px; font-size: 22px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 12px; margin-bottom: 10px; }
+.card h2 { margin-top: 0; }
+.hero { font-size: 36px; font-weight: 700; }
+.bar { margin-bottom: 10px; }
+.bar div:first-child { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; margin-bottom: 4px; }
+.track { height: 8px; background: var(--track); border-radius: 0 4px 4px 0; }
+.fill { height: 8px; background: var(--accent); border-radius: 0 4px 4px 0; min-width: 2px; }
+ul { list-style: none; }
+li { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-top: 1px solid var(--line); }
+li div { flex: 1; min-width: 0; }
+li button { width: 44px; border: 0; background: transparent; color: var(--muted); }
+.actions { display: grid; gap: 6px; margin-top: 8px; }
+nav { position: fixed; bottom: 0; left: 0; right: 0; display: flex; gap: 8px; justify-content: center; background: var(--page); border-top: 1px solid var(--line); padding: 8px 12px calc(env(safe-area-inset-bottom) + 8px); }
+nav button { flex: 1; max-width: 220px; }
+nav button[aria-current="page"] { border-color: var(--accent); font-weight: 700; }
+.toast { position: fixed; left: 12px; right: 12px; bottom: calc(env(safe-area-inset-bottom) + 70px); max-width: 456px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--ink); color: var(--page); border-radius: 12px; padding: 4px 6px 4px 14px; font-size: 14px; }
+.toast button { background: transparent; border: 0; font-weight: 700; padding: 0 10px; }
